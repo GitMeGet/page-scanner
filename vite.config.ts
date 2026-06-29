@@ -1,0 +1,13 @@
+import { defineConfig } from 'vitest/config'
+import vue from '@vitejs/plugin-vue'
+
+// https://vite.dev/config/
+export default defineConfig({
+  base: '/page-scanner/',
+  plugins: [vue()],
+  test: {
+    environment: 'jsdom',
+    exclude: ['tests/e2e/**', 'node_modules/**', 'dist/**'],
+    setupFiles: ['./src/test/setup.ts'],
+  },
+})
